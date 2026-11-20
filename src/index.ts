@@ -1,9 +1,12 @@
+import cors from "cors";
 import express from "express";
 
 const app = express();
 
+app.use(cors());
+
 app.get("/", (_req, res) => {
-  res.send("Hello from Kiro");
+  res.json({ data: "kal " });
 });
 
 app.get("/api/users/:id", (_req, res) => {
