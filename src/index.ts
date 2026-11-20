@@ -1,5 +1,4 @@
 import express from "express";
-import { Effect } from "effect";
 
 const app = express();
 
