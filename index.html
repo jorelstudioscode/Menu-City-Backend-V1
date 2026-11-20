@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <p>datos</p>
+
+        <script>
+            async function getData() {
+                const response = await fetch("https://menucityv1.vercel.app");
+                const json = await response.json();
+
+                console.log(json);
+            }
+
+            getData();
+        </script>
+    </body>
+</html>

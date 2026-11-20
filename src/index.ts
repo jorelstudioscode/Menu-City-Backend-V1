@@ -1,12 +1,26 @@
 import cors from "cors";
+import { Schema } from "effect";
 import express from "express";
 
 const app = express();
 
 app.use(cors());
 
+const PersonSchema = Schema.Struct({
+  name: Schema.String,
+  category: Schema.String,
+  age: Schema.optionalKey(Schema.NullishOr(Schema.String)),
+});
+
+type Person = Schema.Schema.Type<typeof PersonSchema>;
+
+const personone = PersonSchema.make({
+  name: "kale",
+  category: "info",
+});
+
 app.get("/", (_req, res) => {
-  res.json({ data: "kal " });
+  res.json(personone);
 });
 
 app.get("/api/users/:id", (_req, res) => {
