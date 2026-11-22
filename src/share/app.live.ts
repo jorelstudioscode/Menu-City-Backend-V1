@@ -1,4 +1,4 @@
 import { Layer } from "effect";
-import { HomePromoLayer } from "../modules/home/home-promo.layer";
+import { HomeLayer } from "../modules/home/layers/home.layer";
 
-export const AppLayer = Layer.mergeAll(HomePromoLayer);
+export const AppLayer = Layer.mergeAll(HomeLayer);

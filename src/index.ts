@@ -1,15 +1,15 @@
+import express from "express";
 import cors from "cors";
-import { Effect, Schema } from "effect";
-import express, { Request, Response } from "express";
 import { toHandler } from "./share/handler.util";
-import { homePromoIndexCtrl } from "./modules/home/home-promo.controller";
+import { homePromoIndexCtrl } from "./modules/home/controllers/home-promo.controller";
+import { homeIndexCtrl } from "./modules/home/controllers/home-index.controller";
 
 const app = express();
 
 app.use(cors());
 
-app.get("/", toHandler(homePromoIndexCtrl));
+app.get("/", toHandler(homeIndexCtrl));
 
-app.get("/promo", (_, res) => res.json({ status: "ok" }));
+app.get("/promos", toHandler(homePromoIndexCtrl));
 
 export default app;

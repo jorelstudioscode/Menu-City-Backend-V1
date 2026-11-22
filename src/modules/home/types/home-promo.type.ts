@@ -1,5 +1,7 @@
-import { Schema } from "effect";
-import { HomePromoListSchema, HomePromoSchema } from "./home-promo.schema";
+import {
+  HomePromoListSchema,
+  HomePromoSchema,
+} from "../schemas/home-promo.schema";
 
 export type HomoPromo = typeof HomePromoSchema.Type;
 

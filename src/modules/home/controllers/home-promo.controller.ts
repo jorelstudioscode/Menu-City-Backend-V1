@@ -1,6 +1,6 @@
 import { Effect } from "effect";
-import { HttpResponse } from "../../share/server.util";
-import { HomePromoService } from "./home-promo.service";
+import { HttpResponse } from "../../../share/server.util";
+import { HomePromoService } from "../services/home-promo.service";
 
 export const homePromoIndexCtrl = Effect.gen(function* () {
   const res = yield* HttpResponse;
