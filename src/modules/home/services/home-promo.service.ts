@@ -1,9 +1,9 @@
 import { Context, Effect } from "effect";
-import { HomePromoList } from "../types/home-promo.type";
+import { HomePromoItemList } from "../types/home-promo.type";
 
 export class HomePromoService extends Context.Service<
   HomePromoService,
   {
-    readonly getAll: () => Effect.Effect<HomePromoList>;
+    readonly getAll: () => Effect.Effect<HomePromoItemList>;
   }
 >()("HomePromoService") {}
