@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { HttpResponse } from "../../../share/server.util";
+import { HttpResponse } from "../../../share/utils/server.util";
 import { HealthService } from "../services/health.service";
 
 export const healthIndexCtrl = Effect.gen(function* () {

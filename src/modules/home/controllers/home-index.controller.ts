@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { HttpResponse } from "../../../share/server.util";
+import { HttpResponse } from "../../../share/utils/server.util";
 import { HomeIndexService } from "../services/home-index.service";
 
 export const homeIndexCtrl = Effect.gen(function* () {
