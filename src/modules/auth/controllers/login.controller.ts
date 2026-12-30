@@ -31,7 +31,7 @@ export const loginCtrl = Effect.gen(function* () {
 
 	const rows = yield* sql<{ now: Date }>`select now()`
 	const now = rows[0]?.now
-	console.log('desde base', now)
+	console.log('desde base', now, 'data')
 
 	response.json({ ...body.success, now });
 });
