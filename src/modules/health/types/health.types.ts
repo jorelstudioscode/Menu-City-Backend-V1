@@ -1,3 +1,3 @@
-import { HealthSchema } from "../schemas/health.schema";
+import type { HealthSchema } from "../schemas/health.schema";
 
-export type Health = typeof HealthSchema.Type
+export type Health = typeof HealthSchema.Type;

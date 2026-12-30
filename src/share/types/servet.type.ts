@@ -1,6 +1,6 @@
-import { NextFunction, Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 
 export type ErrorHandler = (
-  error: unknown,
-  ctx: { req: Request; res: Response; next: NextFunction },
+	error: unknown,
+	ctx: { req: Request; res: Response; next: NextFunction },
 ) => void;
