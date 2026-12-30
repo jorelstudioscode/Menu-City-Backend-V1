@@ -1,7 +1,12 @@
-import { Effect, Result, Schema } from "effect";
+import { Config, Effect, Result, Schema } from "effect";
 import { ErrorTransformerService } from "../../../share/services/error-transformer.service";
 import { HttpRequest, HttpResponse } from "../../../share/utils/server.util";
 import { LoginSchema } from "../schemas/login.schema";
+
+
+const AppConfig = Config.all({
+	databaseUrl: Config.NonEmptyString("DATABASE_URL")
+})
 
 export const loginCtrl = Effect.gen(function* () {
 	const request = yield* HttpRequest;
@@ -14,6 +19,7 @@ export const loginCtrl = Effect.gen(function* () {
 
 	if (!body) {
 		response.status(400).json({ error: "El body es requerido " });
+		return
 	}
 
 	if (Result.isFailure(body)) {
@@ -24,5 +30,8 @@ export const loginCtrl = Effect.gen(function* () {
 		return;
 	}
 
-	response.json(request.body);
+	const { databaseUrl } = yield* AppConfig
+
+	console.log(databaseUrl)
+	response.json({ ...body.success, databaseUrl });
 });
