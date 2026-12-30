@@ -4,9 +4,6 @@ import { HttpRequest, HttpResponse } from "../../../share/utils/server.util";
 import { LoginSchema } from "../schemas/login.schema";
 
 
-const AppConfig = Config.all({
-	databaseUrl: Config.NonEmptyString("DATABASE_URL")
-})
 
 export const loginCtrl = Effect.gen(function* () {
 	const request = yield* HttpRequest;
@@ -30,8 +27,6 @@ export const loginCtrl = Effect.gen(function* () {
 		return;
 	}
 
-	const { databaseUrl } = yield* AppConfig
 
-	console.log(databaseUrl)
-	response.json({ ...body.success, databaseUrl });
+	response.json({ ...body.success });
 });
